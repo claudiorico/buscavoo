@@ -63,7 +63,7 @@ const SearchPage = ({ user, logout }) => {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
             <Plane className="text-[#0066FF]" size={32} />
-            <span className="text-2xl font-bold text-[#0F172A]" style={{ fontFamily: "Outfit' }}>VooBusca</span>
+            <span className="text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Outfit' }}>VooBusca</span>
           </div>
           <div className="flex items-center gap-4">
             {user && (
@@ -92,7 +92,7 @@ const SearchPage = ({ user, logout }) => {
       {/* Search Form */}
       <div className="bg-white py-12 px-6 shadow-sm">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl font-bold text-[#0F172A] mb-8" style={{ fontFamily: "Outfit' }}>
+          <h1 className="text-3xl font-bold text-[#0F172A] mb-8" style={{ fontFamily: 'Outfit' }}>
             Buscar Passagens Aéreas
           </h1>
           
@@ -230,7 +230,7 @@ const SearchPage = ({ user, logout }) => {
       {/* Results */}
       {results.length > 0 && (
         <div className="container mx-auto px-6 py-12 max-w-6xl">
-          <h2 className="text-2xl font-bold text-[#0F172A] mb-6" style={{ fontFamily: "Outfit' }}>
+          <h2 className="text-2xl font-bold text-[#0F172A] mb-6" style={{ fontFamily: 'Outfit' }}>
             {results.length} voos encontrados
           </h2>
           

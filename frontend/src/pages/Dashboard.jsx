@@ -209,7 +209,7 @@ const Dashboard = ({ user, logout }) => {
                       <Bell className="text-[#0066FF]" size={24} />
                     </div>
                     <div>
-                      <div className="text-xl font-bold text-[#0F172A]" style={{ fontFamily: "Outfit' }}>
+                      <div className="text-xl font-bold text-[#0F172A]" style={{ fontFamily: 'Outfit' }}>
                         {alert.origin} → {alert.destination}
                       </div>
                       <div className="text-sm text-[#64748B]">
