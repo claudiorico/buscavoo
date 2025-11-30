@@ -57,27 +57,27 @@ const SearchPage = ({ user, logout }) => {
   };
 
   return (
-    <div className=\"min-h-screen bg-[#F8FAFC]\">
+    <div className='min-h-screen bg-[#F8FAFC]'>
       {/* Header */}
-      <header className=\"bg-white border-b border-[#E2E8F0] sticky top-0 z-50\">
-        <div className=\"container mx-auto px-6 py-4 flex justify-between items-center\">
-          <div className=\"flex items-center gap-2 cursor-pointer\" onClick={() => navigate('/')}>
-            <Plane className=\"text-[#0066FF]\" size={32} />
-            <span className=\"text-2xl font-bold text-[#0F172A]\" style={{ fontFamily: 'Outfit' }}>VooBusca</span>
+      <header className='bg-white border-b border-[#E2E8F0] sticky top-0 z-50'>
+        <div className='container mx-auto px-6 py-4 flex justify-between items-center'>
+          <div className='flex items-center gap-2 cursor-pointer\" onClick={() => navigate('/')}>
+            <Plane className='text-[#0066FF]\" size={32} />
+            <span className='text-2xl font-bold text-[#0F172A]\" style={{ fontFamily: 'Outfit' }}>VooBusca</span>
           </div>
-          <div className=\"flex items-center gap-4\">
+          <div className='flex items-center gap-4'>
             {user && (
               <>
                 <button
                   onClick={() => navigate('/dashboard')}
-                  className=\"text-[#64748B] hover:text-[#0F172A] transition-colors\"
+                  className='text-[#64748B] hover:text-[#0F172A] transition-colors\"
                   data-testid=\"dashboard-link\"
                 >
                   Dashboard
                 </button>
                 <button
                   onClick={logout}
-                  className=\"text-[#64748B] hover:text-[#0F172A] flex items-center gap-2\"
+                  className='text-[#64748B] hover:text-[#0F172A] flex items-center gap-2\"
                   data-testid=\"logout-btn\"
                 >
                   <LogOut size={18} />
@@ -90,19 +90,19 @@ const SearchPage = ({ user, logout }) => {
       </header>
 
       {/* Search Form */}
-      <div className=\"bg-white py-12 px-6 shadow-sm\">
-        <div className=\"container mx-auto max-w-5xl\">
-          <h1 className=\"text-3xl font-bold text-[#0F172A] mb-8\" style={{ fontFamily: 'Outfit' }}>
+      <div className='bg-white py-12 px-6 shadow-sm'>
+        <div className='container mx-auto max-w-5xl'>
+          <h1 className='text-3xl font-bold text-[#0F172A] mb-8\" style={{ fontFamily: 'Outfit' }}>
             Buscar Passagens Aéreas
           </h1>
           
-          <div className=\"grid md:grid-cols-2 gap-6 mb-6\">
+          <div className='grid md:grid-cols-2 gap-6 mb-6'>
             <div>
-              <label className=\"block text-sm font-medium text-[#0F172A] mb-2\">Origem</label>
+              <label className='block text-sm font-medium text-[#0F172A] mb-2'>Origem</label>
               <input
                 type=\"text\"
                 placeholder=\"GRU, CGH, GIG...\"
-                className=\"w-full px-4 py-3 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]\"
+                className='w-full px-4 py-3 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]\"
                 value={formData.origin}
                 onChange={(e) => setFormData({...formData, origin: e.target.value.toUpperCase()})}
                 maxLength={3}
@@ -111,11 +111,11 @@ const SearchPage = ({ user, logout }) => {
             </div>
             
             <div>
-              <label className=\"block text-sm font-medium text-[#0F172A] mb-2\">Destino</label>
+              <label className='block text-sm font-medium text-[#0F172A] mb-2'>Destino</label>
               <input
                 type=\"text\"
                 placeholder=\"EZE, JFK, LHR...\"
-                className=\"w-full px-4 py-3 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]\"
+                className='w-full px-4 py-3 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]\"
                 value={formData.destination}
                 onChange={(e) => setFormData({...formData, destination: e.target.value.toUpperCase()})}
                 maxLength={3}
@@ -124,14 +124,14 @@ const SearchPage = ({ user, logout }) => {
             </div>
           </div>
 
-          <div className=\"grid md:grid-cols-3 gap-6 mb-6\">
+          <div className='grid md:grid-cols-3 gap-6 mb-6'>
             <div>
-              <label className=\"block text-sm font-medium text-[#0F172A] mb-2\">Data de Ida</label>
+              <label className='block text-sm font-medium text-[#0F172A] mb-2'>Data de Ida</label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <button className=\"w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]\" data-testid=\"departure-date-picker\">
+                  <button className='w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]\" data-testid=\"departure-date-picker'>
                     <span>{formData.departureDate ? format(formData.departureDate, 'dd/MM/yyyy') : 'Selecione'}</span>
-                    <Calendar size={18} className=\"text-[#64748B]\" />
+                    <Calendar size={18} className='text-[#64748B]\" />
                   </button>
                 </PopoverTrigger>
                 <PopoverContent>
@@ -146,12 +146,12 @@ const SearchPage = ({ user, logout }) => {
             </div>
 
             <div>
-              <label className=\"block text-sm font-medium text-[#0F172A] mb-2\">Data de Volta (Opcional)</label>
+              <label className='block text-sm font-medium text-[#0F172A] mb-2'>Data de Volta (Opcional)</label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <button className=\"w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]\" data-testid=\"return-date-picker\">
+                  <button className='w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]\" data-testid=\"return-date-picker'>
                     <span>{formData.returnDate ? format(formData.returnDate, 'dd/MM/yyyy') : 'Selecione'}</span>
-                    <Calendar size={18} className=\"text-[#64748B]\" />
+                    <Calendar size={18} className='text-[#64748B]\" />
                   </button>
                 </PopoverTrigger>
                 <PopoverContent>
@@ -166,14 +166,14 @@ const SearchPage = ({ user, logout }) => {
             </div>
 
             <div>
-              <label className=\"block text-sm font-medium text-[#0F172A] mb-2\">Passageiros</label>
-              <div className=\"flex items-center gap-2 px-4 py-3 border border-[#E2E8F0] rounded-lg\">
-                <Users size={18} className=\"text-[#64748B]\" />
+              <label className='block text-sm font-medium text-[#0F172A] mb-2'>Passageiros</label>
+              <div className='flex items-center gap-2 px-4 py-3 border border-[#E2E8F0] rounded-lg'>
+                <Users size={18} className='text-[#64748B]\" />
                 <input
                   type=\"number\"
                   min=\"1\"
                   max=\"9\"
-                  className=\"w-full focus:outline-none\"
+                  className='w-full focus:outline-none\"
                   value={formData.adults}
                   onChange={(e) => setFormData({...formData, adults: parseInt(e.target.value) || 1})}
                   data-testid=\"passengers-input\"
@@ -182,23 +182,23 @@ const SearchPage = ({ user, logout }) => {
             </div>
           </div>
 
-          <div className=\"flex items-center gap-4 mb-6\">
-            <label className=\"flex items-center gap-2 cursor-pointer\">
+          <div className='flex items-center gap-4 mb-6'>
+            <label className='flex items-center gap-2 cursor-pointer'>
               <input
                 type=\"checkbox\"
                 checked={formData.non_stop}
                 onChange={(e) => setFormData({...formData, non_stop: e.target.checked})}
-                className=\"w-4 h-4 text-[#0066FF]\"
+                className='w-4 h-4 text-[#0066FF]\"
                 data-testid=\"non-stop-checkbox\"
               />
-              <span className=\"text-sm text-[#64748B]\">Somente voos diretos</span>
+              <span className='text-sm text-[#64748B]'>Somente voos diretos</span>
             </label>
 
-            <div className=\"flex-1\">
+            <div className='flex-1'>
               <input
                 type=\"number\"
                 placeholder=\"Preço máximo (opcional)\"
-                className=\"w-full px-4 py-2 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]\"
+                className='w-full px-4 py-2 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]\"
                 value={formData.max_price}
                 onChange={(e) => setFormData({...formData, max_price: e.target.value})}
                 data-testid=\"max-price-input\"
@@ -209,12 +209,12 @@ const SearchPage = ({ user, logout }) => {
           <button
             onClick={handleSearch}
             disabled={loading}
-            className=\"w-full bg-[#0066FF] text-white py-4 rounded-lg font-semibold text-lg hover:bg-[#0052CC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2\"
+            className='w-full bg-[#0066FF] text-white py-4 rounded-lg font-semibold text-lg hover:bg-[#0052CC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2\"
             data-testid=\"search-btn\"
           >
             {loading ? (
               <>
-                <div className=\"animate-spin rounded-full h-5 w-5 border-b-2 border-white\"></div>
+                <div className='animate-spin rounded-full h-5 w-5 border-b-2 border-white'></div>
                 Buscando...
               </>
             ) : (
@@ -229,55 +229,55 @@ const SearchPage = ({ user, logout }) => {
 
       {/* Results */}
       {results.length > 0 && (
-        <div className=\"container mx-auto px-6 py-12 max-w-6xl\">
-          <h2 className=\"text-2xl font-bold text-[#0F172A] mb-6\" style={{ fontFamily: 'Outfit' }}>
+        <div className='container mx-auto px-6 py-12 max-w-6xl'>
+          <h2 className='text-2xl font-bold text-[#0F172A] mb-6\" style={{ fontFamily: 'Outfit' }}>
             {results.length} voos encontrados
           </h2>
           
-          <div className=\"space-y-4\">
+          <div className='space-y-4'>
             {results.map((flight) => (
               <div
                 key={flight.id}
-                className=\"bg-white rounded-xl border border-[#E2E8F0] p-6 hover:shadow-lg transition-shadow\"
+                className='bg-white rounded-xl border border-[#E2E8F0] p-6 hover:shadow-lg transition-shadow\"
                 data-testid=\"flight-card\"
               >
-                <div className=\"flex items-center justify-between\">
-                  <div className=\"flex-1\">
-                    <div className=\"flex items-center gap-4 mb-4\">
-                      <span className=\"text-sm font-medium text-[#64748B]\">{flight.airline_name}</span>
-                      {!flight.oneWay && <span className=\"text-xs bg-[#0066FF]/10 text-[#0066FF] px-2 py-1 rounded\">IDA E VOLTA</span>}
+                <div className='flex items-center justify-between'>
+                  <div className='flex-1'>
+                    <div className='flex items-center gap-4 mb-4'>
+                      <span className='text-sm font-medium text-[#64748B]'>{flight.airline_name}</span>
+                      {!flight.oneWay && <span className='text-xs bg-[#0066FF]/10 text-[#0066FF] px-2 py-1 rounded'>IDA E VOLTA</span>}
                     </div>
                     
                     {flight.itineraries.map((itin, idx) => (
-                      <div key={idx} className=\"mb-3\">
-                        <div className=\"flex items-center gap-6\">
+                      <div key={idx} className='mb-3'>
+                        <div className='flex items-center gap-6'>
                           <div>
-                            <div className=\"text-2xl font-bold text-[#0F172A]\">{itin.segments[0].departure.iataCode}</div>
-                            <div className=\"text-sm text-[#64748B]\">{new Date(itin.segments[0].departure.at).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}</div>
+                            <div className='text-2xl font-bold text-[#0F172A]'>{itin.segments[0].departure.iataCode}</div>
+                            <div className='text-sm text-[#64748B]'>{new Date(itin.segments[0].departure.at).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}</div>
                           </div>
-                          <div className=\"flex-1 flex items-center justify-center\">
-                            <div className=\"text-center\">
-                              <div className=\"text-sm text-[#64748B] mb-1\">{parseDuration(itin.duration)}</div>
-                              <div className=\"h-px bg-[#E2E8F0] w-32 relative\">
-                                <ArrowRight className=\"absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[#64748B]\" size={16} />
+                          <div className='flex-1 flex items-center justify-center'>
+                            <div className='text-center'>
+                              <div className='text-sm text-[#64748B] mb-1'>{parseDuration(itin.duration)}</div>
+                              <div className='h-px bg-[#E2E8F0] w-32 relative'>
+                                <ArrowRight className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[#64748B]\" size={16} />
                               </div>
-                              <div className=\"text-xs text-[#64748B] mt-1\">{itin.segments.length > 1 ? `${itin.segments.length - 1} escala(s)` : 'Direto'}</div>
+                              <div className='text-xs text-[#64748B] mt-1'>{itin.segments.length > 1 ? `${itin.segments.length - 1} escala(s)` : 'Direto'}</div>
                             </div>
                           </div>
                           <div>
-                            <div className=\"text-2xl font-bold text-[#0F172A]\">{itin.segments[itin.segments.length - 1].arrival.iataCode}</div>
-                            <div className=\"text-sm text-[#64748B]\">{new Date(itin.segments[itin.segments.length - 1].arrival.at).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}</div>
+                            <div className='text-2xl font-bold text-[#0F172A]'>{itin.segments[itin.segments.length - 1].arrival.iataCode}</div>
+                            <div className='text-sm text-[#64748B]'>{new Date(itin.segments[itin.segments.length - 1].arrival.at).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}</div>
                           </div>
                         </div>
                       </div>
                     ))}
                   </div>
                   
-                  <div className=\"text-right pl-8 border-l border-[#E2E8F0] ml-8\">
-                    <div className=\"text-3xl font-bold text-[#0066FF]\" style={{ fontFamily: 'Outfit' }}>
+                  <div className='text-right pl-8 border-l border-[#E2E8F0] ml-8'>
+                    <div className='text-3xl font-bold text-[#0066FF]\" style={{ fontFamily: 'Outfit' }}>
                       {flight.currency} {flight.price.toFixed(2)}
                     </div>
-                    <div className=\"text-sm text-[#64748B] mt-1\">por pessoa</div>
+                    <div className='text-sm text-[#64748B] mt-1'>por pessoa</div>
                   </div>
                 </div>
               </div>
