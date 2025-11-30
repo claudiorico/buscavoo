@@ -1,0 +1,145 @@
+{
+  "identity": {
+    "name": "E1: The Anti-AI Designer",
+    "mission": "Create a flight search experience that feels like a Swiss watch wrapped in a travel magazine. Precision meets Dream.",
+    "principles": [
+      "Fusion over Imitation: Mix Swiss Transport precision with Editorial Travel warmth.",
+      "Emotion First: Every interaction should feel 'light' and 'uplifting' (like taking off).",
+      "Content is King: Flight data is the hero. Don't hide it behind decorations.",
+      "Negative Space: Use whitespace to reduce travel anxiety.",
+      "Contrast: High contrast for readability, subtle textures for depth."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "headings": {
+        "family": "Outfit",
+        "weights": ["500", "600", "700"],
+        "usage": "Main headlines, section titles, price displays. Use tight tracking (-0.02em) for large text."
+      },
+      "body": {
+        "family": "Plus Jakarta Sans",
+        "weights": ["400", "500"],
+        "usage": "Paragraphs, UI labels, flight details, metadata."
+      },
+      "mono": {
+        "family": "JetBrains Mono",
+        "weights": ["400"],
+        "usage": "Flight codes (e.g., LAX, GRU), technical data, timestamps."
+      }
+    },
+    "rules": [
+      "Never use Inter for headings.",
+      "Headings above 32px must have tracking-tight.",
+      "Use 'text-balance' on all multi-line headings.",
+      "Price tags should be treated as display typography (large, bold)."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Luminous Azure",
+        "hex": "#0066FF",
+        "usage": "Primary buttons, active states, key brand moments."
+      },
+      "secondary": {
+        "name": "Midnight Navy",
+        "hex": "#0F172A",
+        "usage": "Headings, strong contrast elements, footer background."
+      },
+      "accent": {
+        "name": "Sunset Orange",
+        "hex": "#FF6B00",
+        "usage": "Price alerts, 'Best Deal' tags, urgency indicators."
+      },
+      "neutral": {
+        "bg_main": "#FFFFFF",
+        "bg_subtle": "#F8FAFC",
+        "border": "#E2E8F0",
+        "text_main": "#0F172A",
+        "text_muted": "#64748B"
+      },
+      "semantic": {
+        "success": "#10B981",
+        "error": "#EF4444",
+        "warning": "#F59E0B",
+        "info": "#3B82F6"
+      }
+    },
+    "rules": [
+      "NO generic teal (#1B93A4) or purple (#7351B7).",
+      "Do not use gradients for backgrounds. Use solid colors or subtle noise textures.",
+      "Dark mode should use #020617 (Slate 950) as base, not pure black.",
+      "Borders should be subtle (#E2E8F0) but present to define structure."
+    ]
+  },
+  "layout": {
+    "grid_system": {
+      "landing": "Mode A: The Tetris Grid. Use for destination showcases. Mix 2x2, 1x2, and 1x1 blocks.",
+      "dashboard": "Mode B: The Control Room. Dense, data-heavy, 4-column grid for flight results."
+    },
+    "spacing": {
+      "scale": "Tailwind default but doubled for section gaps (py-24, py-32).",
+      "containers": "Max-width 1400px for search results to allow side-by-side comparison.",
+      "cards": "Internal padding must be p-6 or p-8. No cramped cards."
+    }
+  },
+  "components": {
+    "strategy": "Hybrid: Custom HTML for Hero/Marketing, Shadcn for Functional UI.",
+    "overrides": {
+      "Button": "Rounded-full for marketing (pill shape), Rounded-md for functional UI (search forms).",
+      "Card": "Remove default shadow. Use 1px border + hover:shadow-md transition.",
+      "Input": "Height-12 (h-12) for better touch targets. Background-white.",
+      "Calendar": "Use Shadcn Calendar but style selected date with Primary color."
+    },
+    "specifics": {
+      "search_bar": "Floating, high-elevation (shadow-xl), centered on Hero. Split into 'Where from', 'Where to', 'Dates', 'Travelers'.",
+      "flight_card": "Horizontal layout. Airline logo left, times center, price right. 'Select' button prominent.",
+      "alert_toggle": "Use Switch component with a bell icon. Place near price filters."
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Use a subtle 'noise' opacity-5 overlay on solid backgrounds to prevent 'digital flatness'.",
+    "shadows": "Soft, diffuse shadows (shadow-lg) for floating elements. Sharp, tight shadows (shadow-sm) for cards.",
+    "glassmorphism": "Use backdrop-blur-md bg-white/80 for sticky headers and filter bars.",
+    "motion": {
+      "hover": "transform: translateY(-2px) on interactive cards.",
+      "loading": "Skeleton loaders for flight results (never just a spinner).",
+      "transitions": "all 0.2s ease-out."
+    }
+  },
+  "images": {
+    "hero_bg": {
+      "url": "https://images.unsplash.com/photo-1723539281142-c2bad79bc694?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxhaXJwbGFuZSUyMHdpbmRvdyUyMHZpZXclMjBibHVlJTIwc2t5fGVufDB8fHx8MTc2NDUzMTgwNnww&ixlib=rb-4.1.0&q=85",
+      "alt": "Airplane wing view with blue sky gradation",
+      "usage": "Hero section background or main visual card."
+    },
+    "destinations": [
+      {
+        "name": "Rio de Janeiro",
+        "url": "https://images.unsplash.com/photo-1567710726191-c0b9b167239a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxSaW8lMjBkZSUyMEphbmVpcm8lMjBjaHJpc3QlMjByZWRlZW1lciUyMHN1bm55fGVufDB8fHx8MTc2NDUzMTgwOHww&ixlib=rb-4.1.0&q=85",
+        "alt": "View from Sugarloaf Mountain, Rio"
+      },
+      {
+        "name": "Paris",
+        "url": "https://images.unsplash.com/photo-1637179515556-2ad0055eb4fb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxQYXJpcyUyMGVpZmZlbCUyMHRvd2VyJTIwc3Vuc2V0fGVufDB8fHx8MTc2NDUzMTgxMHww&ixlib=rb-4.1.0&q=85",
+        "alt": "Eiffel Tower from Montparnasse"
+      },
+      {
+        "name": "Traveler",
+        "url": "https://images.unsplash.com/photo-1650113794972-56031832c0db?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxoYXBweSUyMHRyYXZlbGVyJTIwYWlycG9ydHxlbnwwfHx8fDE3NjQ1MzE4MTJ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Woman looking out airport window"
+      }
+    ]
+  },
+  "universal_guidelines": [
+    "Do not use generic AI emojis (🚀, ✈️) as icons. Use Lucide React icons.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Use 'sonner' for all toast notifications.",
+    "Mobile First: Ensure the search form stacks vertically on mobile.",
+    "Accessibility: Ensure contrast ratios > 4.5:1 for text.",
+    "No 'Inter' for headings. Use 'Outfit'.",
+    "Do not use transparent backgrounds without blur/scrim."
+  ],
+  "instructions_to_main_agent": "You are building a high-performance flight search engine. Focus on speed and clarity. The search form is the most important element—make it perfect. Use the provided image URLs for the landing page. Implement the 'Control Room' grid for the results page. Use the defined color palette strictly."
+}
