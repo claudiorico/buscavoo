@@ -66,9 +66,8 @@ const Dashboard = ({ user, logout }) => {
   };
 
   return (
-    <div className=\"min-h-screen bg-[#F8FAFC]\">
-      {/* Header */}
-      <header className=\"bg-white border-b border-[#E2E8F0] sticky top-0 z-50\">
+    <div className="min-h-screen bg-[#F8FAFC]">
+      <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-50">
         <div className=\"container mx-auto px-6 py-4 flex justify-between items-center\">
           <div className=\"flex items-center gap-2 cursor-pointer\" onClick={() => navigate('/')}>
             <Plane className=\"text-[#0066FF]\" size={32} />
