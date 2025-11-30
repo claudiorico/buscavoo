@@ -71,7 +71,7 @@ const Dashboard = ({ user, logout }) => {
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
             <Plane className="text-[#0066FF]" size={32} />
-            <span className="text-2xl font-bold text-[#0F172A]" style={{ fontFamily: "Outfit' }}>VooBusca</span>
+            <span className="text-2xl font-bold text-[#0F172A]" style={{ fontFamily: 'Outfit' }}>VooBusca</span>
           </div>
           <div className="flex items-center gap-4">
             <button
