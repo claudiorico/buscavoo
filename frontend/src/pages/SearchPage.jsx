@@ -32,14 +32,19 @@ const SearchPage = ({ user, logout }) => {
     setLoading(true);
     try {
       const searchData = {
-        ...formData,
-        departureDate: format(formData.departureDate, 'yyyy-MM-dd'),
-        returnDate: formData.returnDate ? format(formData.returnDate, 'yyyy-MM-dd') : null,
+        origin: formData.origin,
+        destination: formData.destination,
+        departure_date: format(formData.departureDate, 'yyyy-MM-dd'),
+        return_date: formData.returnDate ? format(formData.returnDate, 'yyyy-MM-dd') : null,
+        adults: formData.adults,
+        children: 0,
+        cabin_class: formData.cabin_class,
+        non_stop: formData.non_stop,
         max_price: formData.max_price ? parseFloat(formData.max_price) : null
       };
 
       const response = await api.post('/flights/search', searchData);
-      setResults(response.data.flights);
+      setResults(response.data.flights || []);
       
       if (response.data.flights.length === 0) {
         toast.info('Nenhum voo encontrado para esta busca');
