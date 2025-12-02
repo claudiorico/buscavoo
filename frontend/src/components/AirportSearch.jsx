@@ -67,7 +67,7 @@ const AirportSearch = ({ label, value, onChange, placeholder, testId }) => {
         setResults(response.data.airports || []);
         setIsOpen(true);
       } catch (error) {
-        console.error('Erro ao buscar aeroportos via API, usando fallback:', error);
+        console.log('Usando lista fallback de aeroportos');
         
         // Use fallback list when API fails
         const searchLower = query.toLowerCase();
@@ -78,8 +78,11 @@ const AirportSearch = ({ label, value, onChange, placeholder, testId }) => {
           airport.country.toLowerCase().includes(searchLower)
         );
         
+        console.log(`Encontrados ${filtered.length} aeroportos para "${query}"`);
         setResults(filtered);
-        setIsOpen(true);
+        if (filtered.length > 0) {
+          setIsOpen(true);
+        }
       } finally {
         setLoading(false);
       }
