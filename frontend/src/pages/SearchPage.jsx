@@ -6,6 +6,7 @@ import { Calendar as CalendarComponent } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import AirportSearch from '../components/AirportSearch';
 
 const SearchPage = ({ user, logout }) => {
   const navigate = useNavigate();
