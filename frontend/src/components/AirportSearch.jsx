@@ -101,8 +101,9 @@ const AirportSearch = ({ label, value, onChange, placeholder, testId }) => {
 
   const handleSelect = (airport) => {
     onChange(airport.iataCode);
-    setQuery(`${airport.iataCode} - ${airport.city}`);
+    setQuery(airport.iataCode);
     setIsOpen(false);
+    setResults([]);
   };
 
   const handleInputChange = (e) => {
