@@ -191,7 +191,7 @@ const SearchPage = ({ user, logout }) => {
                 className="w-4 h-4 text-[#0066FF]"
                 data-testid="non-stop-checkbox"
               />
-              <span className="text-sm text-[#64748B]'>Somente voos diretos</span>
+              <span className="text-sm text-[#64748B]">Somente voos diretos</span>
             </label>
 
             <div className="flex-1">
