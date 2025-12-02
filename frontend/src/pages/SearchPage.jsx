@@ -129,7 +129,7 @@ const SearchPage = ({ user, logout }) => {
               <label className="block text-sm font-medium text-[#0F172A] mb-2">Data de Ida</label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <button className="w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]" data-testid="departure-date-picker'>
+                  <button className="w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]" data-testid="departure-date-picker">
                     <span>{formData.departureDate ? format(formData.departureDate, 'dd/MM/yyyy') : 'Selecione'}</span>
                     <Calendar size={18} className="text-[#64748B]" />
                   </button>
@@ -149,7 +149,7 @@ const SearchPage = ({ user, logout }) => {
               <label className="block text-sm font-medium text-[#0F172A] mb-2">Data de Volta (Opcional)</label>
               <Popover>
                 <PopoverTrigger asChild>
-                  <button className="w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]" data-testid="return-date-picker'>
+                  <button className="w-full px-4 py-3 border border-[#E2E8F0] rounded-lg text-left flex items-center justify-between hover:border-[#0066FF]" data-testid="return-date-picker">
                     <span>{formData.returnDate ? format(formData.returnDate, 'dd/MM/yyyy') : 'Selecione'}</span>
                     <Calendar size={18} className="text-[#64748B]" />
                   </button>
