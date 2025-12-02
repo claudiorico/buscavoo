@@ -98,31 +98,21 @@ const SearchPage = ({ user, logout }) => {
           </h1>
           
           <div className="grid md:grid-cols-2 gap-6 mb-6">
-            <div>
-              <label className="block text-sm font-medium text-[#0F172A] mb-2">Origem</label>
-              <input
-                type="text"
-                placeholder="GRU, CGH, GIG..."
-                className="w-full px-4 py-3 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
-                value={formData.origin}
-                onChange={(e) => setFormData({...formData, origin: e.target.value.toUpperCase()})}
-                maxLength={3}
-                data-testid="origin-input"
-              />
-            </div>
+            <AirportSearch
+              label="Origem"
+              value={formData.origin}
+              onChange={(code) => setFormData({...formData, origin: code})}
+              placeholder="São Paulo, Rio de Janeiro, Brasília..."
+              testId="origin-input"
+            />
             
-            <div>
-              <label className="block text-sm font-medium text-[#0F172A] mb-2">Destino</label>
-              <input
-                type="text"
-                placeholder="EZE, JFK, LHR..."
-                className="w-full px-4 py-3 border border-[#E2E8F0] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0066FF]"
-                value={formData.destination}
-                onChange={(e) => setFormData({...formData, destination: e.target.value.toUpperCase()})}
-                maxLength={3}
-                data-testid="destination-input"
-              />
-            </div>
+            <AirportSearch
+              label="Destino"
+              value={formData.destination}
+              onChange={(code) => setFormData({...formData, destination: code})}
+              placeholder="Buenos Aires, Nova York, Londres..."
+              testId="destination-input"
+            />
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 mb-6">
