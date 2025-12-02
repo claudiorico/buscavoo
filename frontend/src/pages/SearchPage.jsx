@@ -24,11 +24,15 @@ const SearchPage = ({ user, logout }) => {
   });
 
   const handleSearch = async () => {
+    console.log('handleSearch chamado', formData);
+    
     if (!formData.origin || !formData.destination || !formData.departureDate) {
+      console.error('Validação falhou:', formData);
       toast.error('Preencha origem, destino e data de partida');
       return;
     }
 
+    console.log('Iniciando busca...');
     setLoading(true);
     try {
       const searchData = {
