@@ -58,31 +58,38 @@ const AirportSearch = ({ label, value, onChange, placeholder, testId }) => {
     const searchAirports = async () => {
       if (query.length < 2) {
         setResults([]);
+        setIsOpen(false);
         return;
       }
 
       setLoading(true);
+      
+      // Always use fallback first for better UX
+      const searchLower = query.toLowerCase();
+      const filtered = fallbackAirports.filter(airport => 
+        airport.iataCode.toLowerCase().includes(searchLower) ||
+        airport.name.toLowerCase().includes(searchLower) ||
+        airport.city.toLowerCase().includes(searchLower) ||
+        airport.country.toLowerCase().includes(searchLower)
+      );
+      
+      if (filtered.length > 0) {
+        setResults(filtered);
+        setIsOpen(true);
+        setLoading(false);
+        return;
+      }
+      
+      // If no results in fallback, try API
       try {
         const response = await api.get(`/airports/search?query=${encodeURIComponent(query)}`);
-        setResults(response.data.airports || []);
-        setIsOpen(true);
+        const apiResults = response.data.airports || [];
+        setResults(apiResults);
+        setIsOpen(apiResults.length > 0);
       } catch (error) {
-        console.log('Usando lista fallback de aeroportos');
-        
-        // Use fallback list when API fails
-        const searchLower = query.toLowerCase();
-        const filtered = fallbackAirports.filter(airport => 
-          airport.iataCode.toLowerCase().includes(searchLower) ||
-          airport.name.toLowerCase().includes(searchLower) ||
-          airport.city.toLowerCase().includes(searchLower) ||
-          airport.country.toLowerCase().includes(searchLower)
-        );
-        
-        console.log(`Encontrados ${filtered.length} aeroportos para "${query}"`);
-        setResults(filtered);
-        if (filtered.length > 0) {
-          setIsOpen(true);
-        }
+        console.log('API não disponível, sem resultados no fallback');
+        setResults([]);
+        setIsOpen(false);
       } finally {
         setLoading(false);
       }
