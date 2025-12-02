@@ -44,10 +44,14 @@ const SearchPage = ({ user, logout }) => {
       };
 
       const response = await api.post('/flights/search', searchData);
-      setResults(response.data.flights || []);
+      const flights = response.data.flights || [];
+      setResults(flights);
       
-      if (response.data.flights.length === 0) {
+      if (flights.length === 0) {
         toast.info('Nenhum voo encontrado para esta busca');
+      } else {
+        toast.success(`${flights.length} voos encontrados!`);
+        console.log('Voos encontrados:', flights);
       }
     } catch (error) {
       toast.error(error.response?.data?.detail || 'Erro ao buscar voos');
