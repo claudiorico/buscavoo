@@ -93,9 +93,29 @@ const SearchPage = ({ user, logout }) => {
       {/* Search Form */}
       <div className="bg-white py-12 px-6 shadow-sm">
         <div className="container mx-auto max-w-5xl">
-          <h1 className="text-3xl font-bold text-[#0F172A] mb-8" style={{ fontFamily: 'Outfit' }}>
+          <h1 className="text-3xl font-bold text-[#0F172A] mb-4" style={{ fontFamily: 'Outfit' }}>
             Buscar Passagens Aéreas
           </h1>
+          
+          <div className="flex gap-2 mb-6 flex-wrap">
+            <span className="text-sm text-[#64748B]">Populares:</span>
+            {[
+              { code: 'GRU', name: 'São Paulo (Guarulhos)' },
+              { code: 'CGH', name: 'São Paulo (Congonhas)' },
+              { code: 'GIG', name: 'Rio de Janeiro' },
+              { code: 'BSB', name: 'Brasília' },
+              { code: 'SSA', name: 'Salvador' }
+            ].map((airport) => (
+              <button
+                key={airport.code}
+                onClick={() => setFormData({...formData, origin: airport.code})}
+                className="text-xs px-3 py-1 bg-[#F8FAFC] hover:bg-[#0066FF] hover:text-white text-[#64748B] hover:text-white rounded-full transition-colors"
+                data-testid={`quick-select-${airport.code}`}
+              >
+                {airport.code} - {airport.name}
+              </button>
+            ))}
+          </div>
           
           <div className="grid md:grid-cols-2 gap-6 mb-6">
             <AirportSearch
