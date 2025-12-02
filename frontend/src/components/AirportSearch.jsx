@@ -21,6 +21,38 @@ const AirportSearch = ({ label, value, onChange, placeholder, testId }) => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Fallback airports list (Brazilian + International)
+  const fallbackAirports = [
+    { iataCode: 'GRU', name: 'Aeroporto Internacional de Guarulhos', city: 'São Paulo', country: 'Brasil' },
+    { iataCode: 'CGH', name: 'Aeroporto de Congonhas', city: 'São Paulo', country: 'Brasil' },
+    { iataCode: 'GIG', name: 'Aeroporto Internacional do Galeão', city: 'Rio de Janeiro', country: 'Brasil' },
+    { iataCode: 'BSB', name: 'Aeroporto Internacional de Brasília', city: 'Brasília', country: 'Brasil' },
+    { iataCode: 'SSA', name: 'Aeroporto Internacional de Salvador', city: 'Salvador', country: 'Brasil' },
+    { iataCode: 'POA', name: 'Aeroporto Internacional Salgado Filho', city: 'Porto Alegre', country: 'Brasil' },
+    { iataCode: 'REC', name: 'Aeroporto Internacional do Recife', city: 'Recife', country: 'Brasil' },
+    { iataCode: 'FOR', name: 'Aeroporto Internacional Pinto Martins', city: 'Fortaleza', country: 'Brasil' },
+    { iataCode: 'CWB', name: 'Aeroporto Internacional Afonso Pena', city: 'Curitiba', country: 'Brasil' },
+    { iataCode: 'MAO', name: 'Aeroporto Internacional Eduardo Gomes', city: 'Manaus', country: 'Brasil' },
+    { iataCode: 'BEL', name: 'Aeroporto Internacional Val de Cans', city: 'Belém', country: 'Brasil' },
+    { iataCode: 'VCP', name: 'Aeroporto Internacional de Viracopos', city: 'Campinas', country: 'Brasil' },
+    { iataCode: 'CNF', name: 'Aeroporto Internacional Tancredo Neves', city: 'Belo Horizonte', country: 'Brasil' },
+    { iataCode: 'EZE', name: 'Aeropuerto Internacional Ministro Pistarini', city: 'Buenos Aires', country: 'Argentina' },
+    { iataCode: 'SCL', name: 'Aeropuerto Internacional Arturo Merino Benítez', city: 'Santiago', country: 'Chile' },
+    { iataCode: 'LIM', name: 'Aeropuerto Internacional Jorge Chávez', city: 'Lima', country: 'Peru' },
+    { iataCode: 'BOG', name: 'Aeropuerto Internacional El Dorado', city: 'Bogotá', country: 'Colômbia' },
+    { iataCode: 'JFK', name: 'John F. Kennedy International Airport', city: 'Nova York', country: 'Estados Unidos' },
+    { iataCode: 'MIA', name: 'Miami International Airport', city: 'Miami', country: 'Estados Unidos' },
+    { iataCode: 'LAX', name: 'Los Angeles International Airport', city: 'Los Angeles', country: 'Estados Unidos' },
+    { iataCode: 'LHR', name: 'London Heathrow Airport', city: 'Londres', country: 'Reino Unido' },
+    { iataCode: 'CDG', name: 'Aéroport Paris-Charles-de-Gaulle', city: 'Paris', country: 'França' },
+    { iataCode: 'MAD', name: 'Aeropuerto Adolfo Suárez Madrid-Barajas', city: 'Madrid', country: 'Espanha' },
+    { iataCode: 'LIS', name: 'Aeroporto de Lisboa', city: 'Lisboa', country: 'Portugal' },
+    { iataCode: 'FCO', name: 'Aeroporto di Roma-Fiumicino', city: 'Roma', country: 'Itália' },
+    { iataCode: 'FRA', name: 'Frankfurt Airport', city: 'Frankfurt', country: 'Alemanha' },
+    { iataCode: 'AMS', name: 'Amsterdam Airport Schiphol', city: 'Amsterdam', country: 'Holanda' },
+    { iataCode: 'DXB', name: 'Dubai International Airport', city: 'Dubai', country: 'Emirados Árabes' }
+  ];
+
   // Search airports
   useEffect(() => {
     const searchAirports = async () => {
@@ -35,8 +67,19 @@ const AirportSearch = ({ label, value, onChange, placeholder, testId }) => {
         setResults(response.data.airports || []);
         setIsOpen(true);
       } catch (error) {
-        console.error('Erro ao buscar aeroportos:', error);
-        setResults([]);
+        console.error('Erro ao buscar aeroportos via API, usando fallback:', error);
+        
+        // Use fallback list when API fails
+        const searchLower = query.toLowerCase();
+        const filtered = fallbackAirports.filter(airport => 
+          airport.iataCode.toLowerCase().includes(searchLower) ||
+          airport.name.toLowerCase().includes(searchLower) ||
+          airport.city.toLowerCase().includes(searchLower) ||
+          airport.country.toLowerCase().includes(searchLower)
+        );
+        
+        setResults(filtered);
+        setIsOpen(true);
       } finally {
         setLoading(false);
       }
